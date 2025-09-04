@@ -1,0 +1,89 @@
+{
+  "timestamp": "2025-09-04T16:06:33.000Z",
+  "version": "1.0.0",
+  "project_info": {
+    "name": "SmartCodable",
+    "description": "智能 JSON 解析框架，提供强大的容错能力和灵活的数据转换",
+    "framework_type": "Swift Framework",
+    "target_platforms": ["iOS", "macOS", "watchOS", "tvOS"]
+  },
+  "modules": [
+    {
+      "name": "SmartCodable",
+      "path": "./SmartCodable",
+      "type": "core_framework",
+      "entry_points": [
+        "Core/SmartCodable/SmartCodable.swift",
+        "Core/SmartCodable/SmartDecodable.swift",
+        "Core/SmartCodable/SmartEncodable.swift"
+      ],
+      "interfaces": [
+        "SmartCodable Protocol",
+        "SmartDecodable Protocol",
+        "SmartEncodable Protocol"
+      ],
+      "dependencies": ["Foundation"],
+      "sub_modules": [
+        "Core/SmartCodable",
+        "Core/PropertyWrapper",
+        "Core/Transformer", 
+        "Core/JSONDecoder",
+        "Core/JSONEncoder",
+        "Core/Sentinel",
+        "Core/JSONValue",
+        "MacroSupport"
+      ]
+    },
+    {
+      "name": "SmartCodableMacros",
+      "path": "./SmartCodableMacros",
+      "type": "macro_plugin",
+      "entry_points": ["Plugin.swift"],
+      "interfaces": ["@SmartSubclass"],
+      "dependencies": ["SwiftCompilerPlugin", "SwiftSyntax", "SwiftSyntaxMacros"],
+      "sub_modules": []
+    }
+  ],
+  "key_features": [
+    "智能类型转换",
+    "容错解析",
+    "属性包装器支持", 
+    "自定义键值映射",
+    "宏系统支持",
+    "调试日志系统",
+    "多数据源支持"
+  ],
+  "architecture_patterns": [
+    "Protocol-Oriented Programming",
+    "Property Wrapper Pattern",
+    "Transformer Pattern",
+    "Sentinel Pattern",
+    "Macro System"
+  ],
+  "scan_statistics": {
+    "total_files": 51,
+    "scanned_files": 15,
+    "coverage_percentage": 29.4,
+    "key_components_covered": [
+      "核心协议定义",
+      "编解码器实现",
+      "属性包装器",
+      "变换器系统",
+      "日志监控系统",
+      "宏系统支持"
+    ],
+    "missing_components": [
+      "测试文件分析",
+      "示例代码扫描",
+      "性能优化实现细节",
+      "错误处理机制深度分析"
+    ]
+  },
+  "next_steps": [
+    "深入分析 JSONDecoder/JSONEncoder 实现细节",
+    "扫描所有属性包装器的具体实现",
+    "分析 Transformer 系统的扩展性",
+    "研究 Patcher 系统的容错机制",
+    "分析缓存和性能优化策略"
+  ]
+}

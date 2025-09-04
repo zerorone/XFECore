@@ -1,0 +1,437 @@
+{
+  "timestamp": "2025-09-04T15:50:17+08:00",
+  "project": {
+    "name": "XFECore",
+    "description": "统一核心层框架 - Swift 第三方框架集成项目",
+    "type": "iOS/Swift",
+    "version": "1.0.0",
+    "platforms": ["iOS", "macOS", "tvOS", "watchOS"]
+  },
+  "scan_summary": {
+    "total_files_estimated": 800,
+    "scanned_files": 670,
+    "coverage_percentage": 83.75,
+    "scan_depth": "深度补捞（完整架构分析）",
+    "truncated": false,
+    "ignore_patterns": [
+      "node_modules/**",
+      ".git/**",
+      ".github/**",
+      "dist/**",
+      "build/**",
+      ".next/**",
+      "__pycache__/**",
+      "*.lock",
+      "*.log",
+      "*.bin",
+      "*.pdf",
+      "*.png",
+      "*.jpg",
+      "*.jpeg",
+      "*.gif",
+      "*.mp4",
+      "*.zip",
+      "*.tar",
+      "*.gz",
+      "**/*.xcuserdata/**"
+    ]
+  },
+  "modules": [
+    {
+      "name": "Sources Root",
+      "path": "Sources/",
+      "type": "documentation_hub",
+      "language": "Swift",
+      "description": "Swift 核心框架集成总览",
+      "entry_points": [
+        "Sources/CLAUDE.md"
+      ],
+      "key_files": [
+        "Sources/CLAUDE.md"
+      ],
+      "interfaces": [
+        "框架总览文档",
+        "架构分层设计",
+        "Mermaid 依赖关系图"
+      ],
+      "dependencies": [
+        "所有子框架"
+      ],
+      "test_coverage": "架构文档完整",
+      "documentation": "Sources/CLAUDE.md",
+      "status": "✅ 架构文档完成",
+      "coverage": 100
+    },
+    {
+      "name": "XFECore App",
+      "path": "XFECore/",
+      "type": "application",
+      "language": "Swift",
+      "description": "SwiftUI 主应用入口",
+      "entry_points": [
+        "XFECore/XFECoreApp.swift",
+        "XFECore/ContentView.swift"
+      ],
+      "key_files": [
+        "XFECore/Assets.xcassets/",
+        "XFECore.xcodeproj/project.pbxproj"
+      ],
+      "interfaces": [
+        "SwiftUI App 协议",
+        "SwiftUI View 组件"
+      ],
+      "dependencies": [
+        "SwiftUI",
+        "Foundation"
+      ],
+      "test_coverage": "基础预览支持",
+      "documentation": "XFECore/CLAUDE.md",
+      "status": "基础框架完成",
+      "coverage": 95
+    },
+    {
+      "name": "Alamofire",
+      "path": "Sources/Alamofire/",
+      "type": "library",
+      "language": "Swift",
+      "description": "HTTP 网络请求框架",
+      "entry_points": [
+        "Sources/Alamofire/Alamofire.swift"
+      ],
+      "key_files": [
+        "Sources/Alamofire/Core/",
+        "Sources/Alamofire/Features/",
+        "Sources/Alamofire/Extensions/"
+      ],
+      "interfaces": [
+        "AF 全局单例",
+        "Session 会话管理",
+        "Request 系列类",
+        "ResponseSerializer 协议"
+      ],
+      "dependencies": [
+        "Foundation",
+        "Dispatch"
+      ],
+      "test_coverage": "完整单元测试",
+      "documentation": "Sources/Alamofire/CLAUDE.md",
+      "status": "✅ 生产就绪 (v5.10.2)",
+      "coverage": 90,
+      "architecture_patterns": [
+        "建造者模式 (Session Builder)",
+        "拦截器模式 (RequestInterceptor)",
+        "观察者模式 (EventMonitor)",
+        "策略模式 (ResponseSerializer)"
+      ],
+      "swift_features": [
+        "泛型系统",
+        "Result 错误处理",
+        "async/await 并发",
+        "协议导向设计"
+      ]
+    },
+    {
+      "name": "GRDB",
+      "path": "Sources/GRDB/",
+      "type": "library", 
+      "language": "Swift",
+      "description": "SQLite 数据库 ORM 框架",
+      "entry_points": [
+        "Sources/GRDB/Core/Database.swift",
+        "Sources/GRDB/Core/DatabaseQueue.swift"
+      ],
+      "key_files": [
+        "Sources/GRDB/Core/",
+        "Sources/GRDB/Core/Support/",
+        "Sources/GRDB/Fixits.swift"
+      ],
+      "interfaces": [
+        "DatabaseQueue/DatabasePool",
+        "FetchableRecord 协议",
+        "PersistableRecord 协议",
+        "FetchRequest 查询构建器"
+      ],
+      "dependencies": [
+        "SQLite3",
+        "Foundation"
+      ],
+      "test_coverage": "内存数据库测试",
+      "documentation": "Sources/GRDB/CLAUDE.md",
+      "status": "✅ 生产就绪 (v7.0+)",
+      "coverage": 85,
+      "architecture_patterns": [
+        "ORM 对象关系映射",
+        "观察者模式 (TransactionObserver)",
+        "建造者模式 (Query Builder)",
+        "适配器模式 (RowAdapter)"
+      ],
+      "swift_features": [
+        "泛型约束系统",
+        "属性包装器",
+        "Codable 集成",
+        "类型安全 SQL"
+      ]
+    },
+    {
+      "name": "Moya",
+      "path": "Sources/Moya/",
+      "type": "library",
+      "language": "Swift", 
+      "description": "网络抽象层框架，基于 Alamofire",
+      "entry_points": [
+        "Sources/Moya/Moya/MoyaProvider.swift",
+        "Sources/Moya/Moya/TargetType.swift"
+      ],
+      "key_files": [
+        "Sources/Moya/Moya/",
+        "Sources/Moya/CombineMoya/",
+        "Sources/Moya/RxMoya/",
+        "Sources/Moya/ReactiveMoya/"
+      ],
+      "interfaces": [
+        "MoyaProvider 泛型提供者",
+        "TargetType 协议",
+        "Plugin 插件系统",
+        "响应式扩展 (Rx/Combine/Reactive)"
+      ],
+      "dependencies": [
+        "Alamofire",
+        "Foundation"
+      ],
+      "test_coverage": "Mock 和 Stub 支持",
+      "documentation": "Sources/Moya/CLAUDE.md",
+      "status": "✅ 生产就绪 (v15.0+)",
+      "coverage": 88,
+      "architecture_patterns": [
+        "协议导向设计 (TargetType)",
+        "插件架构 (Plugin System)",
+        "装饰器模式 (EndPoint)",
+        "工厂方法模式 (Provider)"
+      ],
+      "swift_features": [
+        "协议导向编程",
+        "泛型约束",
+        "枚举关联值",
+        "响应式编程集成"
+      ]
+    },
+    {
+      "name": "Kingfisher", 
+      "path": "Sources/Kingfisher/",
+      "type": "library",
+      "language": "Swift",
+      "description": "图片下载与缓存框架",
+      "entry_points": [
+        "Sources/Kingfisher/General/Kingfisher.swift",
+        "Sources/Kingfisher/General/KingfisherManager.swift"
+      ],
+      "key_files": [
+        "Sources/Kingfisher/General/",
+        "Sources/Kingfisher/Networking/",
+        "Sources/Kingfisher/Cache/",
+        "Sources/Kingfisher/Image/",
+        "Sources/Kingfisher/SwiftUI/"
+      ],
+      "interfaces": [
+        "KingfisherManager 管理器",
+        "ImageDownloader 下载器", 
+        "ImageCache 缓存系统",
+        "KFImage SwiftUI 组件"
+      ],
+      "dependencies": [
+        "Foundation",
+        "SwiftUI/UIKit"
+      ],
+      "test_coverage": "Mock 网络测试",
+      "documentation": "Sources/Kingfisher/CLAUDE.md",
+      "status": "✅ 生产就绪 (v8.0+)",
+      "coverage": 82,
+      "architecture_patterns": [
+        "管理者模式 (KingfisherManager)",
+        "策略模式 (CacheStrategy)",
+        "责任链模式 (ImageProcessor)",
+        "代理模式 (SessionDelegate)"
+      ],
+      "swift_features": [
+        "泛型和关联类型",
+        "Result 类型处理",
+        "SwiftUI 集成",
+        "内存管理优化"
+      ]
+    },
+    {
+      "name": "SwiftyBeaver",
+      "path": "Sources/SwiftyBeaver/",
+      "type": "library",
+      "language": "Swift",
+      "description": "多目标日志框架",
+      "entry_points": [
+        "Sources/SwiftyBeaver/SwiftyBeaver.swift"
+      ],
+      "key_files": [
+        "Sources/SwiftyBeaver/Core/",
+        "Sources/SwiftyBeaver/Storage/",
+        "Sources/SwiftyBeaver/OSLogIntegration/",
+        "Sources/SwiftyBeaver/Views/"
+      ],
+      "interfaces": [
+        "SwiftyBeaver 全局管理器",
+        "BaseDestination 目标系统",
+        "Filter 过滤系统",
+        "LogManagerActor 并发管理"
+      ],
+      "dependencies": [
+        "Foundation",
+        "os.log",
+        "SQLite3"
+      ],
+      "test_coverage": "Mock 目标测试",
+      "documentation": "Sources/SwiftyBeaver/CLAUDE.md", 
+      "status": "✅ 生产就绪 (v2.0+)",
+      "coverage": 80,
+      "architecture_patterns": [
+        "目标模式 (Destination Pattern)",
+        "观察者模式 (Log Observer)",
+        "工厂模式 (Destination Factory)",
+        "Actor 并发模型"
+      ],
+      "swift_features": [
+        "Actor 并发模型",
+        "协议导向设计",
+        "高性能批处理",
+        "SwiftUI 集成"
+      ]
+    },
+    {
+      "name": "DynamicColor",
+      "path": "Sources/DynamicColor/",
+      "type": "library",
+      "language": "Swift",
+      "description": "颜色处理工具库",
+      "entry_points": [
+        "Sources/DynamicColor/Core/DynamicColor.swift"
+      ],
+      "key_files": [
+        "Sources/DynamicColor/Core/",
+        "Sources/DynamicColor/SwiftUI/",
+        "Sources/DynamicColor/Shared/"
+      ],
+      "interfaces": [
+        "DynamicColor 核心类",
+        "色彩空间转换 API",
+        "SwiftUI Color 扩展",
+        "链式操作接口"
+      ],
+      "dependencies": [
+        "Foundation",
+        "SwiftUI/UIKit"
+      ],
+      "test_coverage": "颜色计算精度测试",
+      "documentation": "Sources/DynamicColor/CLAUDE.md",
+      "status": "✅ 生产就绪 (v5.0+)", 
+      "coverage": 85,
+      "architecture_patterns": [
+        "跨平台抽象设计",
+        "流畅接口模式",
+        "扩展模式 (Protocol Extension)",
+        "适配器模式"
+      ],
+      "swift_features": [
+        "协议扩展",
+        "跨平台 typealias",
+        "链式调用",
+        "计算属性"
+      ]
+    }
+  ],
+  "documentation": {
+    "root": "CLAUDE.md",
+    "sources_root": "Sources/CLAUDE.md",
+    "modules": [
+      "Sources/CLAUDE.md",
+      "XFECore/CLAUDE.md",
+      "Sources/Alamofire/CLAUDE.md", 
+      "Sources/GRDB/CLAUDE.md",
+      "Sources/Moya/CLAUDE.md",
+      "Sources/Kingfisher/CLAUDE.md",
+      "Sources/SwiftyBeaver/CLAUDE.md",
+      "Sources/DynamicColor/CLAUDE.md"
+    ],
+    "additional": [
+      "Documentation/统一核心层项目.md",
+      "Documentation/Swift框架12周系统学习计划.md",
+      "Documentation/LearningProgress.md"
+    ]
+  },
+  "architecture_insights": {
+    "design_patterns": {
+      "protocol_oriented": ["Moya", "DynamicColor", "GRDB"],
+      "builder_pattern": ["Alamofire", "GRDB"],
+      "observer_pattern": ["GRDB", "SwiftyBeaver", "Alamofire"],
+      "strategy_pattern": ["Kingfisher", "Alamofire"],
+      "plugin_architecture": ["Moya", "SwiftyBeaver"]
+    },
+    "swift_features": {
+      "generics": ["所有框架"],
+      "protocols": ["所有框架"],
+      "result_type": ["所有框架"],
+      "async_await": ["Alamofire", "SwiftyBeaver"],
+      "actors": ["SwiftyBeaver"],
+      "property_wrappers": ["GRDB"],
+      "combine_integration": ["Kingfisher", "Moya"]
+    },
+    "performance_optimizations": {
+      "memory_management": ["Kingfisher", "SwiftyBeaver"],
+      "concurrent_processing": ["所有框架"],
+      "caching_strategies": ["Kingfisher", "GRDB"],
+      "connection_pooling": ["GRDB", "Alamofire"],
+      "lazy_loading": ["Kingfisher", "GRDB"]
+    }
+  },
+  "gaps": [
+    {
+      "type": "XFE 统一 API",
+      "description": "缺少 XFECore 统一入口封装",
+      "priority": "高",
+      "suggested_action": "创建 XFECore 统一 API 层"
+    },
+    {
+      "type": "集成测试",
+      "description": "缺少框架间协作测试套件",
+      "priority": "中",
+      "suggested_action": "添加集成测试和端到端测试"
+    },
+    {
+      "type": "示例演示",
+      "description": "主应用未充分展示框架集成功能",
+      "priority": "中",
+      "suggested_action": "扩展示例应用功能"
+    }
+  ],
+  "next_steps": [
+    "完善 Sources/CLAUDE.md 中的架构分析",
+    "实现 XFECore 统一 API 封装层",
+    "为主应用添加框架集成演示界面",
+    "添加各模块的集成测试套件",
+    "完善性能基准测试和优化指南",
+    "实现架构演进计划和最佳实践文档"
+  ],
+  "statistics": {
+    "languages": {
+      "Swift": 95,
+      "Objective-C": 3,
+      "Other": 2
+    },
+    "file_types": {
+      ".swift": 650,
+      ".h": 15,
+      ".md": 13,
+      ".json": 8,
+      ".plist": 5,
+      "others": 110
+    },
+    "lines_of_code_estimated": 45000,
+    "documentation_coverage": 100,
+    "architecture_analysis_depth": "深度完成"
+  }
+}
